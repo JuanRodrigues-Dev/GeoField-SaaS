@@ -22,7 +22,7 @@ O **GeoField SaaS** unifica em uma única interface interativa o **cadastro topo
 | Camada | Tecnologia | Versão Alvo | Papel |
 | :--- | :--- | :--- | :--- |
 | **Backend** | Java (LTS) | `21` | Linguagem base da API REST |
-| **Backend Framework** | Spring Boot + Maven | `3.4.x` / `3.9+` | API REST, Segurança, Validação, Spring Data MongoDB e Redis |
+| **Backend Framework** | Spring Boot + Maven | `4.1.x` / `3.9+` | API REST, Segurança, Validação, Spring Data MongoDB e Redis |
 | **Frontend** | React + TypeScript + Vite | `19.x` / `5.8+` / `6.x` | SPA tipada de alta performance |
 | **Estilização** | Tailwind CSS | `4.x` | Sistema utilitário de estilos responsivos |
 | **Motor GIS (UI)** | Leaflet + Geoman + Heat | `1.9.x` / `2.17+` / `0.2.x` | Mapa interativo, desenho vetorial e mapa de calor |
@@ -47,7 +47,7 @@ O **GeoField SaaS** unifica em uma única interface interativa o **cadastro topo
 ├── docker-compose-prod.yml   # Orquestração de produção containerizada (criado na T05)
 ├── gateway/                  # Configuração do proxy reverso Nginx (criado na T05)
 ├── apps/
-│   ├── geofield-backend/     # API Spring Boot em com.geofield (criado na T03)
+│   ├── geofield-backend/     # API Spring Boot 4.1 em com.geofield
 │   └── geofield-frontend/    # SPA React + TypeScript + Leaflet (criado na T04)
 └── docs/
     ├── KANBAN.md             # Regras do fluxo Kanban e labels do GitHub Projects
