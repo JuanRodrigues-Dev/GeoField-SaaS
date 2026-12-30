@@ -4,7 +4,7 @@
 - **Objetivo:** Plataforma web multi-tenant (B2B) de inteligência geoespacial e gestão de operações em campo (*Field Service*) para Provedores de Internet Regionais (ISPs) e Empresas de Energia Solar / Manutenção Elétrica, unificando o cadastro topológico de ativos GeoJSON (`Point`, `LineString`, `Polygon`) com a gestão auditável de Ordens de Serviço (OS).
 - **Usuários e perfis:** `GESTOR` (administrador operacional), `TECNICO` (técnico de campo mobile/web) e `COMERCIAL` (consultor comercial para análise de viabilidade).
 - **Repositório:** https://github.com/JuanRodrigues-Dev/GeoField-SaaS
-- **Stack:** Java 21, Spring Boot 4.1.x, Maven; React 19, TypeScript 5.x, Vite 6, Tailwind CSS 4, Leaflet (`leaflet-geoman`, `leaflet.heat`); MongoDB 8.0 (Atlas / container), Redis 7.4 (Redis Cloud / container), Firebase Auth, Supabase Storage; Docker Compose; Gateway Nginx.
+- **Stack:** Java 21, Spring Boot 4.1.x, Maven; React 19, TypeScript 7.x, Vite 8, Tailwind CSS 4, Leaflet (`leaflet-geoman`, `leaflet.heat`); MongoDB 8.0 (Atlas / container), Redis 7.4 (Redis Cloud / container), Firebase Auth, Supabase Storage; Docker Compose; Gateway Nginx.
 
 ## Escopo e documentação
 - **Obrigatório:** leia e siga o `SEGURANCA.md` antes de alterar código ou executar comandos.
