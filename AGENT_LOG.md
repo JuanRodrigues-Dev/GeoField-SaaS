@@ -4,13 +4,14 @@ Entradas mais recentes no topo. Não apagar entradas antigas.
 
 ## Estado atual
 - Sprint: Fase 1 — Fundação, Governança e Infraestrutura
-- Última task concluída: T02 — Registrar ADRs iniciais em `docs/decisoes/`
-- Próxima task: T03 — Criar esqueleto de `apps/geofield-backend` (Java 21, Spring Boot, `/api/v1/health` e `Dockerfile`)
+- Última task concluída: T03 (#5) — Esqueleto de `apps/geofield-backend` (Java 21, Spring Boot 4.1.4, `/api/v1/health` e `Dockerfile`)
+- Próxima task: T04 (#6) — Criar esqueleto de `apps/geofield-frontend` (React, TypeScript, Vite, Tailwind CSS e `Dockerfile`)
 - Pendências / bloqueios: Nenhum bloqueio técnico.
 
 ## Decisões
 | Data | Decisão | Motivo |
 |------|---------|--------|
+| 2026-12-30 | Adotar Spring Boot `4.1.4` (Spring Framework 7 / Jakarta EE 11) com Java 21 LTS e Maven Wrapper oficial | Linha estável e atualizada com starters modulares (`webmvc`, `validation`, `data-mongodb`, `data-redis`), compatível com `firebase-admin` 9.12.0 e independente de instalação global do Maven. |
 | 2026-12-30 | Manter os 3 perfis no RBAC (`GESTOR`, `TECNICO`, `COMERCIAL`) | Preserva o caso de uso comercial de consulta de viabilidade (`$geoNear`) sem permissão de escrita na rede. |
 | 2026-12-30 | Onboarding de membros via `inviteCode` no cadastro público (entrando como `TECNICO`) + alteração de perfil via `PATCH /api/v1/users/{id}` pelo `GESTOR` | Evita complexidade de senha temporária e servidor SMTP próprio no Firebase Admin SDK, mantendo segurança contra auto-promoção a `GESTOR`. |
 | 2026-12-30 | Foto `AFTER` opcional para concluir Ordem de Serviço | Simplifica a operação em campo no MVP mantendo suporte completo a upload de evidências `BEFORE` e `AFTER`. |
@@ -18,6 +19,14 @@ Entradas mais recentes no topo. Não apagar entradas antigas.
 | 2026-12-30 | Ambiente `dev` via Docker Compose (MongoDB + Redis locais + Nginx) e `prod` compatível com Cloud (Vercel + Render + Atlas + Redis Cloud) | Garante reprodutibilidade local sem banco embarcado e deploy gerenciado de baixo custo em produção. |
 
 ## Registro
+### [2026-12-30] T03 (#5) — Criar esqueleto de `apps/geofield-backend` (Java 21, Spring Boot 4.1.4, `/api/v1/health` e `Dockerfile`)
+- Feito: Estruturado o módulo `apps/geofield-backend` com Java 21 LTS, Spring Boot `4.1.4` e Maven Wrapper (`mvnw` / `mvnw.cmd`); criados os pacotes em camadas `com.geofield.{controller,service,repository,model,dto,exception,security,config}` e `apps/geofield-backend/AGENTS.md`; configurados `application.properties`, `application-dev.properties`, `application-prod.properties` e `application-test.properties` (usando o namespace `spring.mongodb.*` do Spring Boot 4); implementado o endpoint público `GET /api/v1/health` (`HealthController` → `HealthService` → `HealthResponse` com `Clock` injetável); criado `Dockerfile` multi-stage com usuário não-root; executada suíte `.\mvnw.cmd test` com 3 classes de teste aprovadas (`BUILD SUCCESS`).
+- Arquivos alterados: `apps/geofield-backend/pom.xml`, `apps/geofield-backend/mvnw`, `apps/geofield-backend/mvnw.cmd`, `apps/geofield-backend/.mvn/wrapper/maven-wrapper.properties`, `apps/geofield-backend/.gitattributes`, `apps/geofield-backend/.dockerignore`, `apps/geofield-backend/Dockerfile`, `apps/geofield-backend/AGENTS.md`, `apps/geofield-backend/src/main/java/com/geofield/**`, `apps/geofield-backend/src/main/resources/application*.properties`, `apps/geofield-backend/src/test/**`, `AGENTS.md`, `README.md`, `AGENT_LOG.md`.
+- Como testar: Executar `cd apps/geofield-backend` e `.\mvnw.cmd test` (com `JAVA_HOME` apontando para o JDK 21); validar `Tests run: 3, Failures: 0, Errors: 0`.
+- Commit: `chore(backend): configura esqueleto Spring Boot 4.1, perfis e Dockerfile (#5)`, `feat(backend): implementa endpoint público GET /api/v1/health com testes (#5)` e `docs: atualiza versão do Spring Boot 4.1 e registra entrega da T03 (#5)`.
+- Problemas e soluções: O shim `javapath` do Windows apontava `JAVA_HOME` para `Common Files\Oracle\Java`; resolvido consultando `java.home` diretamente da JVM (`C:\Program Files\Java\jdk-21.0.12.1`).
+- Próximo passo: Após revisão/merge do PR da T03 (#5) na `development`, iniciar a **T04 (#6)** (esqueleto do `apps/geofield-frontend` com React, TypeScript, Vite, Tailwind CSS e `Dockerfile`).
+
 ### [2026-12-30] T02 — Registrar ADRs iniciais em `docs/decisoes/`
 - Feito: Documentados os três Architecture Decision Records iniciais do projeto seguindo o formato oficial (Contexto, Decisão, Alternativas descartadas e Consequências): ADR 0001 (Persistência poliglota com MongoDB GeoJSON, Redis, Firebase Auth e Supabase Storage), ADR 0002 (Monorepo, backend em camadas, prefixo `/api/v1` e isolamento multi-tenant server-side) e ADR 0003 (Onboarding via `inviteCode`, matriz RBAC com 3 perfis e foto `AFTER` opcional na OS).
 - Arquivos alterados: `docs/decisoes/0001-persistencia-poliglota-cache-e-storage.md`, `docs/decisoes/0002-arquitetura-monorepo-camadas-api-v1-e-isolamento-multitenant.md`, `docs/decisoes/0003-onboarding-invite-code-rbac-e-evidencias-os.md`, `AGENT_LOG.md`.
