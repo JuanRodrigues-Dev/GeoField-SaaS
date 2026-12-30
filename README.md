@@ -23,7 +23,7 @@ O **GeoField SaaS** unifica em uma única interface interativa o **cadastro topo
 | :--- | :--- | :--- | :--- |
 | **Backend** | Java (LTS) | `21` | Linguagem base da API REST |
 | **Backend Framework** | Spring Boot + Maven | `4.1.x` / `3.9+` | API REST, Segurança, Validação, Spring Data MongoDB e Redis |
-| **Frontend** | React + TypeScript + Vite | `19.x` / `5.8+` / `6.x` | SPA tipada de alta performance |
+| **Frontend** | React + TypeScript + Vite | `19.x` / `7.x` / `8.x` | SPA tipada de alta performance |
 | **Estilização** | Tailwind CSS | `4.x` | Sistema utilitário de estilos responsivos |
 | **Motor GIS (UI)** | Leaflet + Geoman + Heat | `1.9.x` / `2.17+` / `0.2.x` | Mapa interativo, desenho vetorial e mapa de calor |
 | **Banco Primário** | MongoDB (Container / Atlas) | `8.0` | Persistência documental e consultas GeoJSON (`2dsphere`) |
@@ -48,7 +48,7 @@ O **GeoField SaaS** unifica em uma única interface interativa o **cadastro topo
 ├── gateway/                  # Configuração do proxy reverso Nginx (criado na T05)
 ├── apps/
 │   ├── geofield-backend/     # API Spring Boot 4.1 em com.geofield
-│   └── geofield-frontend/    # SPA React + TypeScript + Leaflet (criado na T04)
+│   └── geofield-frontend/    # SPA React 19 + TypeScript 7 + Vite 8 + Tailwind 4
 └── docs/
     ├── KANBAN.md             # Regras do fluxo Kanban e labels do GitHub Projects
     ├── planejamento/         # Especificação refinada do MVP e backlog de tasks
@@ -62,7 +62,7 @@ O **GeoField SaaS** unifica em uma única interface interativa o **cadastro topo
 ### Pré-requisitos
 - **Docker** e **Docker Compose v2** (para subir todo o ambiente integrado via containers)
 - **JDK 21** e **Maven 3.9+** (opcional, para execução/testes locais fora do container)
-- **Node.js 22 LTS** e **npm 10+** (opcional, para execução/lint local do frontend)
+- **Node.js 24 LTS** e **npm 12+** (opcional, para execução/lint local do frontend)
 - Contas gratuitas nos serviços gerenciados para integração de autenticação e storage:
   - Projeto no **Firebase Console** com provedor *Email/Password* habilitado.
   - Projeto no **Supabase** com bucket privado `geofield-evidences`.
